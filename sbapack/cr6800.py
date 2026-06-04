@@ -567,6 +567,9 @@ def Multi(index):
 
     if opcodezp == 0:
         zp = False
+    # Block JSR direct addressing (0x9D) on MC6800 (0x9D is HCF on MC6800)
+    elif index == 2 and opcodezp == 0x9D:
+        zp = False
     elif prefix == '<':
         zp = True
         if dec.Asm.Pass == 2 and (value[0] >> 8) != 0:
