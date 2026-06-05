@@ -10,7 +10,7 @@
 #
 #   Cross Overlay Template
 #   This cross overlay will handle the assembling of 6800, 6801 and 6301
-#   programs, depending on the calling cross overlay
+#   processors, depending on the calling cross overlay
 #
 # ------------------------------------------------------------------------------
 
@@ -22,7 +22,7 @@ import dec
 import errors
 import target
 
-crossversion = '3.01.03'
+crossversion = '3.01.04'
 minversion = '3.01.01'
 
 
@@ -565,15 +565,23 @@ def Multi(index):
     opcodeabs = dec.Asm.Instructions[dec.Asm.Mnemonic][1][3]
     timingabs = dec.Asm.Instructions[dec.Asm.Mnemonic][index][3]
 
+    if dec.Cross.Name == "cr6800":
+        # Only the 6800 doesn't support direct page mode, 6801 and 6301 do
+        opcodezp = 0
+
     if opcodezp == 0:
+        # There is no direct page mode available
         zp = False
     elif prefix == '<':
+        # Direct page mode is forced
         zp = True
         if dec.Asm.Pass == 2 and (value[0] >> 8) != 0:
             errors.DoError('range', False)
     elif prefix == '>' or value[1]:
+        # Won't fit in direct page mode, use exetended
         zp = False
     else:
+        # In all other cases use extended mode
         zp = False
         if (value[0] >> 8) == 0:
             zp = True

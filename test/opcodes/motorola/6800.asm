@@ -182,6 +182,7 @@ BRANCHES        BCC     BRANCHES
                 JMP     $1234
 
                 JSR     $12,X
+                JSR     $12
                 JSR     $1234
 
                 LDAA    #$12
