@@ -22,7 +22,7 @@ import dec
 import errors
 import target
 
-crossversion = '3.01.04'
+crossversion = '3.01.05'
 minversion = '3.01.01'
 
 
@@ -565,8 +565,8 @@ def Multi(index):
     opcodeabs = dec.Asm.Instructions[dec.Asm.Mnemonic][1][3]
     timingabs = dec.Asm.Instructions[dec.Asm.Mnemonic][index][3]
 
-    if dec.Cross.Name == "cr6800":
-        # Only the 6800 doesn't support direct page mode, 6801 and 6301 do
+    if dec.Cross.Name == "cr6800" and opcodezp == "9D":
+        # No JSR direct page mode available for 6800 JSR.
         opcodezp = 0
 
     if opcodezp == 0:
